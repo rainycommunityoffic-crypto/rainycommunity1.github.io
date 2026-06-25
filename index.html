@@ -1,10 +1,61 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>เว็บไซต์แรกของฉัน</title>
-</head>
-<body>
-    <h1>สวัสดี GitHub Pages</h1>
-    <p>นี่คือเว็บไซต์ของฉัน</p>
-</body>
-</html>
+import { createFileRoute } from "@tanstack/react-router";
+import { SiteNav, SiteFooter } from "@/components/SiteNav";
+
+export const Route = createFileRoute("/discord")({
+  head: () => ({
+    meta: [
+      { title: "Discord — NightCity RP" },
+      { name: "description", content: "เข้าร่วมชุมชน Discord ของ NightCity RP" },
+    ],
+  }),
+  component: DiscordPage,
+});
+
+function DiscordPage() {
+  const invite = "https://discord.com/invite/ADfJ83e2FC";
+  return (
+    <div className="min-h-screen">
+      <SiteNav />
+      <div className="mx-auto max-w-3xl px-6 py-24 text-center">
+        <div className="mx-auto flex size-24 items-center justify-center rounded-3xl shadow-[var(--shadow-glow)]" style={{ background: "var(--gradient-primary)" }}>
+          <svg viewBox="0 0 24 24" className="size-12 text-primary-foreground" fill="currentColor">
+            <path d="M20.317 4.369A19.79 19.79 0 0 0 16.558 3c-.169.302-.367.708-.503 1.03a18.27 18.27 0 0 0-5.51 0A12.51 12.51 0 0 0 10.04 3a19.74 19.74 0 0 0-3.76 1.369C2.84 9.527 1.93 14.56 2.385 19.52a19.9 19.9 0 0 0 6.04 3.04c.486-.66.92-1.36 1.293-2.094a12.92 12.92 0 0 1-2.038-.97c.171-.125.338-.255.5-.39 3.93 1.81 8.18 1.81 12.06 0 .163.135.33.265.5.39-.65.385-1.34.71-2.04.97.374.734.808 1.434 1.293 2.094a19.87 19.87 0 0 0 6.04-3.04c.534-5.755-.913-10.745-3.716-15.15zM8.02 16.33c-1.182 0-2.157-1.085-2.157-2.42 0-1.336.955-2.42 2.157-2.42 1.21 0 2.176 1.094 2.156 2.42 0 1.335-.955 2.42-2.156 2.42zm7.96 0c-1.182 0-2.157-1.085-2.157-2.42 0-1.336.955-2.42 2.157-2.42 1.21 0 2.176 1.094 2.156 2.42 0 1.335-.946 2.42-2.156 2.42z" />
+          </svg>
+        </div>
+
+        <h1 className="mt-8 font-display text-5xl font-black md:text-6xl">
+          เข้าร่วม<br />
+          <span className="bg-gradient-to-r from-primary to-primary-glow bg-clip-text text-transparent">Discord</span> ของเรา
+        </h1>
+        <p className="mx-auto mt-6 max-w-xl text-lg text-muted-foreground">
+          เป็นส่วนหนึ่งไปกับเราที่ RAINY COMMUNITY พบเจอเพื่อนใหม่ ติดตามข่าวสาร อัปเดต กิจกรรม ติดต่อทีมงานได้ตลอด 24 ชั่วโมง
+        </p>
+
+        <a
+          href={invite}
+          target="_blank"
+          rel="noreferrer"
+          className="mt-10 inline-flex items-center gap-3 rounded-xl px-8 py-4 text-lg font-bold text-primary-foreground shadow-[var(--shadow-glow)] transition-transform hover:scale-105"
+          style={{ background: "var(--gradient-primary)" }}
+        >
+          เปิด Discord เลย
+          <span aria-hidden>→</span>
+        </a>
+
+        <div className="mt-16 grid gap-6 sm:grid-cols-3">
+          {[
+            { n: "5,000+", l: "สมาชิก" },
+            { n: "500+", l: "ออนไลน์" },
+            { n: "24/7", l: "ทีมงาน" },
+          ].map((s) => (
+            <div key={s.l} className="rounded-xl border border-border bg-card p-6">
+              <div className="font-display text-3xl font-black text-primary">{s.n}</div>
+              <div className="mt-1 text-sm text-muted-foreground">{s.l}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+      <SiteFooter />
+    </div>
+  );
+}
